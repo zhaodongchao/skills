@@ -10,7 +10,7 @@
 - **评论 issue**：`glab issue note <number> --message "..."`。GitLab 把评论叫做 "note"。
 - **添加/移除标签**：`glab issue update <number> --label "..."` / `--unlabel "..."`。多个标签可以逗号分隔，也可以重复这个 flag。
 - **关闭**：`glab issue close <number>`。`glab issue close` 不接受关闭评论，所以先用 `glab issue note <number> --message "..."` 发布解释，然后关闭。
-- **合并请求（Merge requests）**：GitLab 把 PR 叫做 "merge request"。使用 `glab mr create`、`glab mr view`、`glab mr note` 等，形状与 `gh pr ...` 相同，用 `mr` 替代 `pr`，用 `note`/`--message` 替代 `comment`/`--body`。
+- **合并请求（Merge requests）**：GitLab 把 PR 叫做 "merge request"。使用 `glab mr create`、`glab mr view`、`glab mr note create` 等，形状与 `gh pr ...` 相同，用 `mr` 替代 `pr`，用 `note create --message` 替代 `comment --body`。
 
 从 `git remote -v` 推断仓库；在 clone 里运行时 `glab` 会自动做这件事。
 
@@ -22,7 +22,7 @@
 
 - **读取 MR**：`glab mr view <number> --comments`，以及 `glab mr diff <number>` 看 diff。
 - **列出待 triage 的外部 MR**：`glab mr list -O json`，然后只保留作者不是项目成员/所有者的 MR（贡献者的 MR，而不是维护者进行中的工作）。
-- **评论 / 标签 / 关闭**：`glab mr note`、`glab mr update --label`/`--unlabel`、`glab mr close`。
+- **评论 / 标签 / 关闭**：`glab mr note create`、`glab mr update --label`/`--unlabel`、`glab mr close`。
 
 与 GitHub 不同，GitLab 的 issue 和 MR 分开编号，所以一旦知道维护者指哪个表面，`#42` 就没有歧义。
 
